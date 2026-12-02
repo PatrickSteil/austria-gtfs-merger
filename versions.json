@@ -1,19 +1,19 @@
 {
   "52": {
     "year": "2026",
-    "originalName": "20261128-0324_gtfs_vor_2026.zip"
+    "originalName": "20261202-0436_gtfs_vor_2026.zip"
   },
   "53": {
     "year": "2026",
-    "originalName": "20261130-0428_gtfs_verbundlinie_2026.zip"
+    "originalName": "20261202-0320_gtfs_verbundlinie_2026.zip"
   },
   "54": {
     "year": "2026",
-    "originalName": "20261127-0239_gtfs_salzburgverkehr_2026.zip"
+    "originalName": "20261202-0347_gtfs_salzburgverkehr_2026.zip"
   },
   "55": {
     "year": "2026",
-    "originalName": "20261201-0037_gtfs_kaerntnerlinien_2026.zip"
+    "originalName": "20261202-0135_gtfs_kaerntnerlinien_2026.zip"
   },
   "56": {
     "year": "2026",
@@ -21,15 +21,15 @@
   },
   "57": {
     "year": "2026",
-    "originalName": "20261129-0052_gtfs_vvt_2026.zip"
+    "originalName": "20261202-0517_gtfs_vvt_2026.zip"
   },
   "58": {
     "year": "2026",
-    "originalName": "20261127-0423_gtfs_vmobil_2026.zip"
+    "originalName": "20261202-0532_gtfs_vmobil_2026.zip"
   },
   "66": {
     "year": "2026",
-    "originalName": "20261128-0101_gtfs_evu_2026.zip"
+    "originalName": "20261202-0158_gtfs_evu_2026.zip"
   },
   "69": {
     "year": "2026",
@@ -41,6 +41,6 @@
   },
   "72": {
     "year": "2026",
-    "originalName": "20261130-2110-at-styria-2026.zip"
+    "originalName": "20261201-2110-at-styria-2026.zip"
   }
 }
