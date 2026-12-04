@@ -1,9 +1,9 @@
 {
-  "agencies": 141,
-  "stops": 107528,
-  "routes": 3649,
-  "trips": 1325234,
+  "agencies": 149,
+  "stops": 114255,
+  "routes": 3650,
+  "trips": 1325274,
   "rail_routes": 339,
-  "wheelchair_known": 12005,
+  "wheelchair_known": 11994,
   "extended_route_types": 417
 }
