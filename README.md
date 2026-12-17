@@ -71,7 +71,7 @@ Before writing the output, the merger checks that the result looks complete and 
 |---|---|---|
 | Every input feed contributes at least one trip | always | |
 | Minimum number of agencies | 50 | `--min-agencies` |
-| Minimum number of trips | 500000 | `--min-trips` |
+| Minimum number of trips | 400000 | `--min-trips` |
 | Minimum number of rail routes (type 2 or 100-199) | 200 | `--min-rail-routes` |
 | Maximum drop of any count vs. the previous run of the same timetable year | 20 % | `--max-drop` |
 

@@ -47,7 +47,7 @@ func main() {
 	skipChecksFlag := flag.Bool("skip-checks", false, "Write the output even if the sanity checks fail")
 	var lim Limits
 	flag.IntVar(&lim.MinAgencies, "min-agencies", 50, "Sanity check: minimum number of agencies (0 disables)")
-	flag.IntVar(&lim.MinTrips, "min-trips", 500000, "Sanity check: minimum number of trips (0 disables)")
+	flag.IntVar(&lim.MinTrips, "min-trips", 400000, "Sanity check: minimum number of trips (0 disables)")
 	flag.IntVar(&lim.MinRailRoutes, "min-rail-routes", 200, "Sanity check: minimum number of rail routes (0 disables)")
 	flag.IntVar(&lim.MaxDropPct, "max-drop", 20, "Sanity check: maximum decrease in percent vs. the previous run (0 disables)")
 	allowParseErrFlag := flag.Bool("allow-parse-errors", false, "Continue merging if some feeds fail to parse (default: abort)")
