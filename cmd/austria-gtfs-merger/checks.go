@@ -12,11 +12,13 @@ import (
 // Stats summarises a merged feed. It is persisted between runs so the next
 // run can detect a sudden drop in content.
 type Stats struct {
-	Agencies   int `json:"agencies"`
-	Stops      int `json:"stops"`
-	Routes     int `json:"routes"`
-	Trips      int `json:"trips"`
-	RailRoutes int `json:"rail_routes"`
+	// TimetableYear is the timetable year in force when the feed was merged.
+	TimetableYear int `json:"timetable_year"`
+	Agencies      int `json:"agencies"`
+	Stops         int `json:"stops"`
+	Routes        int `json:"routes"`
+	Trips         int `json:"trips"`
+	RailRoutes    int `json:"rail_routes"`
 	// WheelchairKnown is the number of stops with wheelchair_boarding != 0.
 	WheelchairKnown int `json:"wheelchair_known"`
 	// ExtendedRouteTypes is the number of routes with an extended (>= 100) type.
@@ -30,7 +32,7 @@ type Limits struct {
 	MinTrips      int
 	MinRailRoutes int
 	// MaxDropPct is the largest tolerated decrease, in percent, of any
-	// count relative to the previous run's stats.
+	// count relative to the previous run's stats of the same timetable year.
 	MaxDropPct int
 }
 
@@ -69,7 +71,9 @@ func checkStats(cur Stats, prev *Stats, lim Limits) []string {
 	atLeast("trips", cur.Trips, lim.MinTrips)
 	atLeast("rail routes", cur.RailRoutes, lim.MinRailRoutes)
 
-	if prev != nil && lim.MaxDropPct > 0 {
+	// A new timetable year brings new datasets whose counts are not comparable
+	// (the 2027 feeds have less than half the trips of the 2026 ones).
+	if prev != nil && prev.TimetableYear == cur.TimetableYear && lim.MaxDropPct > 0 {
 		dropped := func(name string, got, was int) {
 			// got < was*(100-pct)/100, in integers
 			if was > 0 && got*100 < was*(100-lim.MaxDropPct) {

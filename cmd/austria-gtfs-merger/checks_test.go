@@ -39,12 +39,40 @@ func TestCheckStats(t *testing.T) {
 	}
 }
 
+func TestCheckStatsNewTimetableYear(t *testing.T) {
+	lim := Limits{MinAgencies: 50, MinTrips: 500000, MinRailRoutes: 200, MaxDropPct: 20}
+	prev := Stats{TimetableYear: 2026, Agencies: 147, Stops: 107584, Routes: 3655, Trips: 1349057, RailRoutes: 336}
+	next := Stats{TimetableYear: 2027, Agencies: 139, Stops: 105877, Routes: 3509, Trips: 549855, RailRoutes: 576}
+
+	if p := checkStats(next, &prev, lim); len(p) != 0 {
+		t.Errorf("new timetable year compared with the old one: %v", p)
+	}
+	// Stats saved before the year was recorded count as another year.
+	unknown := prev
+	unknown.TimetableYear = 0
+	if p := checkStats(next, &unknown, lim); len(p) != 0 {
+		t.Errorf("stats without a year compared: %v", p)
+	}
+	// The fixed minimums still apply.
+	broken := next
+	broken.Trips = 300000
+	if p := checkStats(broken, &prev, lim); len(p) != 1 || !strings.Contains(p[0], "minimum") {
+		t.Errorf("want only the trips minimum, got %v", p)
+	}
+	// Within one timetable year a drop is still caught.
+	sameYear := prev
+	sameYear.TimetableYear = 2027
+	if p := checkStats(next, &sameYear, lim); len(p) != 1 || !strings.Contains(p[0], "trips") {
+		t.Errorf("want a single trips drop, got %v", p)
+	}
+}
+
 func TestStatsRoundTrip(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "stats.json")
 	if s, err := loadStats(path); s != nil || err != nil {
 		t.Fatalf("missing file: got %v, %v", s, err)
 	}
-	want := Stats{Agencies: 1, Stops: 2, Routes: 3, Trips: 4, RailRoutes: 5}
+	want := Stats{TimetableYear: 2027, Agencies: 1, Stops: 2, Routes: 3, Trips: 4, RailRoutes: 5}
 	if err := saveStats(path, want); err != nil {
 		t.Fatal(err)
 	}

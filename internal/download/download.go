@@ -184,7 +184,7 @@ func DownloadAllDatasets(username, password string, outDir string, maxWorkers in
 		return DownloadResult{}, fmt.Errorf("fetching datasets: %w", err)
 	}
 
-	wanted := timetableYear(time.Now())
+	wanted := TimetableYear(time.Now())
 	log.Printf("info    timetable year in force: %d", wanted)
 	remote, jobs := selectVersions(datasets, wanted, func(id, year string) (string, error) {
 		return ProbeVersion(aut, id, year)

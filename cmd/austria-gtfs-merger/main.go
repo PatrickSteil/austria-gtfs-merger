@@ -265,6 +265,7 @@ func main() {
 	//
 	// Refuse to write (and thus publish) a feed that looks incomplete.
 	cur := computeStats(feed)
+	cur.TimetableYear = download.TimetableYear(time.Now())
 	var prev *Stats
 	if *statsFlag != "" {
 		var err error

@@ -15,7 +15,7 @@ import (
 	"github.com/PatrickSteil/austria-gtfs-merger/internal/models"
 )
 
-// timetableYear returns the timetable year in force on day t (UTC).
+// TimetableYear returns the timetable year in force on day t (UTC).
 //
 // Austrian timetable years run from the Sunday after the second Saturday of
 // December until the same day a year later, and carry the year in which they
@@ -23,7 +23,7 @@ import (
 // start on 2026-12-13. DBP publishes the next year's data weeks ahead and then
 // stops listing the current year as active, so the active version alone is not
 // the one in force.
-func timetableYear(t time.Time) int {
+func TimetableYear(t time.Time) int {
 	t = t.UTC()
 	if !t.Before(changeover(t.Year())) {
 		return t.Year() + 1

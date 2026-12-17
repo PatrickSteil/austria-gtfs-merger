@@ -73,7 +73,7 @@ Before writing the output, the merger checks that the result looks complete and 
 | Minimum number of agencies | 50 | `--min-agencies` |
 | Minimum number of trips | 500000 | `--min-trips` |
 | Minimum number of rail routes (type 2 or 100-199) | 200 | `--min-rail-routes` |
-| Maximum drop of any count vs. the previous run | 20 % | `--max-drop` |
+| Maximum drop of any count vs. the previous run of the same timetable year | 20 % | `--max-drop` |
 
 The previous run's counts are stored in `merge-stats.json` (`--stats`), which is only updated after a feed passed all checks. Set a limit to `0` to disable it, or pass `--skip-checks` to write the output anyway. A feed that fails to parse also aborts the run unless `--allow-parse-errors` is given.
 

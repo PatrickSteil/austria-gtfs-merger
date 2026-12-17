@@ -38,8 +38,8 @@ func TestTimetableYear(t *testing.T) {
 		{day(2027, 6, 1), 2027},
 	}
 	for _, c := range cases {
-		if got := timetableYear(c.at); got != c.want {
-			t.Errorf("timetableYear(%s) = %d, want %d", c.at.Format("2006-01-02"), got, c.want)
+		if got := TimetableYear(c.at); got != c.want {
+			t.Errorf("TimetableYear(%s) = %d, want %d", c.at.Format("2006-01-02"), got, c.want)
 		}
 	}
 }
