@@ -1,10 +1,10 @@
 {
   "timetable_year": 2027,
   "agencies": 139,
-  "stops": 106255,
+  "stops": 106369,
   "routes": 3577,
-  "trips": 589948,
+  "trips": 589831,
   "rail_routes": 589,
-  "wheelchair_known": 11944,
+  "wheelchair_known": 11935,
   "extended_route_types": 598
 }
